@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Всё о причастиях · Справочник 7 класс</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink-bg: #fadce8;
+      --pink-soft: #fdeef4;
+      --pink-mid: #f3bed5;
+      --pink-accent: #d94f8a;
+      --sheet: #ffffff;
+      --hero-bg: #f6f4f5;
+      --card-gray: #f2eff0;
+      --text: #141214;
+      --muted: #6e676b;
+      --line: #2a2628;
+      --border-soft: #ece6e9;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--pink-bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 36px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== CENTER EDITORIAL SHEET ==================== */
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .sheet {
+      background: var(--sheet);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(138, 60, 96, 0.11);
+    }
+
+    /* ==================== HERO (PINK BEAN STYLE) ==================== */
+    .hero {
+      background: var(--hero-bg);
+      text-align: center;
+      padding: 66px 28px 56px;
+      position: relative;
+    }
+
+    .brand-title {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 5.4vw, 54px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #0e0c0d;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #3d383a;
+      margin-bottom: 22px;
+    }
+
+    .outline-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .outline-pill:hover,
+    .outline-pill.active {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    /* ==================== SECTIONS INSIDE SHEET ==================== */
+    .sheet-body {
+      padding: 48px 40px 56px;
+    }
+
+    .sec-title-center {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 26px;
+    }
+
+    .sec-title-left {
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* ==================== TOP 3 CARDS (НОВИНКИ СЕЗОНА) ==================== */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 58px;
+    }
+
+    .featured-card {
+      text-align: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      color: inherit;
+      transition: transform 0.2s ease;
+    }
+    .featured-card:hover { transform: translateY(-4px); }
+
+    .featured-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-lg);
+      background: var(--card-gray);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .featured-card:hover .featured-thumb {
+      background: var(--pink-soft);
+      border-color: var(--pink-mid);
+    }
+
+    .thumb-big {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 900;
+      color: #141214;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+    }
+    .thumb-tag {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pink-accent);
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-mid);
+    }
+    .featured-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .featured-cap {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ==================== ABOUT BLOCK (О НАС) ==================== */
+    .about-block {
+      margin-bottom: 60px;
+    }
+    .about-text {
+      max-width: 560px;
+      font-size: 14px;
+      color: #3a3437;
+      margin-bottom: 24px;
+      line-height: 1.65;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .cheat-tile {
+      aspect-ratio: 1 / 0.92;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, #f5f2f4 0%, #fdeef4 100%);
+      border: 1px solid var(--border-soft);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cheat-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pink-accent);
+    }
+    .cheat-main {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .cheat-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ==================== MENU OF 9 RULES (МЕНЮ) ==================== */
+    .menu-block {
+      margin-bottom: 54px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      transition: all 0.2s ease;
+    }
+    .rule-item:hover {
+      border-color: var(--pink-mid);
+      background: #fffafc;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(217, 79, 138, 0.08);
+    }
+    .rule-item.hidden { display: none; }
+
+    .rule-thumb {
+      width: 92px;
+      min-width: 92px;
+      height: 92px;
+      border-radius: var(--radius-md);
+      background: var(--card-gray);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      transition: background 0.2s ease;
+    }
+    .rule-item:hover .rule-thumb {
+      background: var(--pink-soft);
+    }
+    .rule-symbol {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #141214;
+      line-height: 1.1;
+    }
+    .rule-thumb-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--pink-accent);
+      margin-top: 4px;
+    }
+
+    .rule-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .rule-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.28;
+    }
+    .rule-cat {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .rule-bottom {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .rule-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e9e4e7;
+      color: #3a3437;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .rule-item:hover .rule-badge {
+      background: var(--pink-bg);
+      color: #8f1d4e;
+    }
+
+    .menu-more-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+    .text-link-btn {
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .text-link-btn:hover { color: var(--pink-accent); border-color: var(--pink-accent); }
+
+    /* ==================== MINI QUIZ ==================== */
+    .quiz-box {
+      background: var(--hero-bg);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      border: 1px solid var(--border-soft);
+    }
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .quiz-progress {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--pink-accent);
+      background: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-mid);
+    }
+    .quiz-q {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .q-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d9d0d4;
+      background: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.18s;
+    }
+    .q-btn:hover:not(:disabled) {
+      border-color: var(--pink-accent);
+      background: var(--pink-soft);
+    }
+    .q-btn.correct {
+      background: #e5f9ed;
+      border-color: #219653;
+      color: #135c31;
+      font-weight: 600;
+    }
+    .q-btn.wrong {
+      background: #ffe8ef;
+      border-color: #d6336c;
+      color: #8f163f;
+    }
+    .quiz-feedback {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: #3a3437;
+      min-height: 22px;
+    }
+    .quiz-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ==================== FOOTER (PINK BEAN STYLE) ==================== */
+    .pink-footer {
+      padding: 34px 14px 12px;
+      color: var(--text);
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #2c2629;
+      margin-bottom: 28px;
+    }
+    .footer-meta-right { text-align: right; }
+    .footer-logo {
+      text-align: center;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-size: clamp(22px, 4.2vw, 38px);
+      letter-spacing: -0.03em;
+      color: #0e0c0d;
+      margin-bottom: 22px;
+    }
+    .footer-small {
+      font-size: 11px;
+      color: #6b5660;
+      line-height: 1.6;
+    }
+
+    /* ==================== MODAL (OPEN RULE) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 16, 0.52);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 30px 30px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.25);
+      animation: modalIn 0.22s ease;
+    }
+    @keyframes modalIn {
+      from { transform: translateY(18px) scale(0.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .modal-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink-accent);
+      margin-bottom: 4px;
+    }
+    .modal-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--hero-bg);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text);
+      transition: 0.18s;
+    }
+    .modal-close:hover { background: var(--pink-bg); }
+
+    .modal-body {
+      font-size: 14.5px;
+      color: #252123;
+    }
+    .modal-body p { margin-bottom: 12px; }
+    .modal-body ul, .modal-body ol {
+      margin: 8px 0 14px 20px;
+    }
+    .modal-body li { margin-bottom: 7px; }
+    .modal-body em { color: #7a234b; font-style: italic; }
+
+    .rule-box {
+      background: var(--pink-soft);
+      border-left: 3px solid var(--pink-accent);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 15px;
+      margin: 12px 0 14px;
+      font-size: 13.8px;
+    }
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 13px;
+    }
+    .rule-table th {
+      background: var(--pink-bg);
+      color: var(--text);
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 600;
+    }
+    .rule-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    .modal-nav {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 740px) {
+      .sheet-body { padding: 34px 20px 42px; }
+      .featured-grid, .about-grid { grid-template-columns: 1fr; gap: 14px; }
+      .featured-thumb, .cheat-tile { aspect-ratio: auto; min-height: 118px; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .quiz-opts { grid-template-columns: 1fr; }
+      .footer-meta-right { text-align: left; }
+      .modal-card { padding: 22px 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <main class="sheet">
+
+      <!-- HERO -->
+      <header class="hero">
+        <h1 class="brand-title">Всё о причастиях</h1>
+        <p class="hero-sub">Интерактивный справочник по русскому языку · 7 класс</p>
+        <a href="#menu" class="outline-pill">Смотреть разделы</a>
+      </header>
+
+      <div class="sheet-body">
+
+        <!-- TOP 3 TRICKY RULES (как «Новинки сезона») -->
+        <section>
+          <h2 class="sec-title-center">Главное за минуту</h2>
+          <div class="featured-grid">
+            <button class="featured-card" onclick="openRule(5)">
+              <div class="featured-thumb">
+                <div class="thumb-big">Н / НН</div>
+                <span class="thumb-tag">4 условия</span>
+              </div>
+              <div class="featured-name">Правописание Н и НН</div>
+              <div class="featured-cap">Полные и краткие формы</div>
+            </button>
+
+            <button class="featured-card" onclick="openRule(6)">
+              <div class="featured-thumb">
+                <div class="thumb-big">НЕ</div>
+                <span class="thumb-tag">Слитно / раздельно</span>
+              </div>
+              <div class="featured-name">НЕ с причастиями</div>
+              <div class="featured-cap">Зависимые слова и краткие</div>
+            </button>
+
+            <button class="featured-card" onclick="openRule(7)">
+              <div class="featured-thumb">
+                <div class="thumb-big">| , |</div>
+                <span class="thumb-tag">Пунктуация</span>
+              </div>
+              <div class="featured-name">Причастный оборот</div>
+              <div class="featured-cap">Когда ставить запятые</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- ABOUT (как «О нас») -->
+        <section class="about-block">
+          <h2 class="sec-title-left">О справочнике</h2>
+          <p class="about-text">
+            Справочник создан для учеников 7 класса, чтобы легко и без путаницы повторить всю тему «Причастие».
+            Внутри собраны 9 структурированных разделов: от определения и суффиксов до знаков препинания и морфологического разбора.
+            Нажимай на любой раздел ниже — откроется правило с примерами и исключениями.
+          </p>
+
+          <div class="about-grid">
+            <div class="cheat-tile">
+              <span class="cheat-num">Памятка 01</span>
+              <div class="cheat-main">Глагол + Прилагательное</div>
+              <div class="cheat-desc">Обозначает признак предмета по действию. Будущего времени у причастий нет.</div>
+            </div>
+            <div class="cheat-tile">
+              <span class="cheat-num">Памятка 02</span>
+              <div class="cheat-main">Краткое = всегда одна Н</div>
+              <div class="cheat-desc">Задача решена, книга прочитана, письмо отправлено — без исключений.</div>
+            </div>
+            <div class="cheat-tile">
+              <span class="cheat-num">Памятка 03</span>
+              <div class="cheat-main">И перед НН не бывает</div>
+              <div class="cheat-desc">От глаголов на -ить пишем ЕНН: построить → построенный.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MENU OF 9 RULES (как «Меню») -->
+        <section class="menu-block" id="menu">
+          <h2 class="sec-title-center">Разделы справочника</h2>
+
+          <div class="filter-row" id="filterRow">
+            <button class="outline-pill active" data-filter="all">Все правила (9)</button>
+            <button class="outline-pill" data-filter="morph">Основы и морфология</button>
+            <button class="outline-pill" data-filter="ortho">Орфография</button>
+            <button class="outline-pill" data-filter="punct">Пунктуация</button>
+          </div>
+
+          <div class="rules-grid" id="rulesGrid"></div>
+
+          <div class="menu-more-row">
+            <button class="text-link-btn" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+              Перейти к мини-тесту ↓
+            </button>
+          </div>
+        </section>
+
+        <!-- MINI QUIZ -->
+        <section class="quiz-box" id="quiz">
+          <div class="quiz-head">
+            <h2 class="sec-title-left" style="margin-bottom:0; font-size:18px;">Проверь себя · Мини-тест</h2>
+            <span class="quiz-progress" id="quizProgress">Вопрос 1 из 6</span>
+          </div>
+          <div class="quiz-q" id="quizQuestion"></div>
+          <div class="quiz-opts" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-actions">
+            <button class="outline-pill" id="quizNextBtn" style="display:none;">Следующий вопрос →</button>
+            <button class="outline-pill" id="quizRestartBtn" style="display:none;">Пройти заново</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- FOOTER (PINK BEAN STYLE) -->
+    <footer class="pink-footer">
+      <div class="footer-meta">
+        <div>
+          <div>Учебный проект по русскому языку · 7 класс</div>
+          <div>Тема: «Причастие» (9 разделов + тест)</div>
+        </div>
+        <div class="footer-meta-right">
+          <div><strong>Выполнено Таневой Полиной Игоревной</strong></div>
+          <div>Ученица 7Б класса · 2026–2027</div>
+        </div>
+      </div>
+
+      <div class="footer-logo">Всё о причастиях</div>
+
+      <div class="footer-small">
+        <div>Справочник по программе русского языка 7 класса</div>
+        <div>Выполнено Таневой Полиной Игоревной, 7Б</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL WINDOW FOR RULES -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <div class="modal-kicker" id="modalKicker">Раздел 01</div>
+          <h3 class="modal-title" id="modalTitle">Заголовок правила</h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-nav">
+        <button class="outline-pill" id="prevRuleBtn">← Предыдущий</button>
+        <button class="outline-pill" id="nextRuleBtn">Следующий →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== 1. DATA: 9 RULES ==================== */
+    const RULES = [
+      {
+        num: "01",
+        cat: "morph",
+        catLabel: "Основы и морфология",
+        symbol: "Г+П",
+        thumbSub: "основы",
+        title: "Что такое причастие",
+        html: `
+          <p><strong>Причастие</strong> — особая форма глагола (в ряде учебников — самостоятельная часть речи), которая обозначает <strong>признак предмета по действию</strong> и отвечает на вопросы <em>какой? какая? какое? какие?</em> (<em>что делающий? что сделавший?</em>).</p>
+          <ul>
+            <li><strong>Признаки глагола:</strong> вид (совершенный / несовершенный), время (настоящее и прошедшее), возвратность (<em>-ся / -сь</em>), переходность.</li>
+            <li><strong>Признаки прилагательного:</strong> изменяется по родам, числам и падежам, согласуется с существительным; имеет полную и краткую форму (у страдательных); в предложении является <strong>определением</strong> (полные) или <strong>сказуемым</strong> (краткие).</li>
+          </ul>
+          <div class="rule-box">
+            <strong>Важно помнить:</strong> будущего времени у причастий <strong>не бывает</strong>!
+          </div>
+          <p><strong>Примеры:</strong> <em>бегущий спортсмен</em> (спортсмен, который бежит), <em>прочитанная книга</em> (книга, которую прочитали).</p>
+        `
+      },
+      {
+        num: "02",
+        cat: "morph",
+        catLabel: "Основы и морфология",
+        symbol: "Д / С",
+        thumbSub: "разряды",
+        title: "Действительные и страдательные причастия",
+        html: `
+          <ul>
+            <li><strong>Действительные причастия</strong> обозначают признак предмета, который <strong>сам</strong> совершает действие: <em>читающий мальчик</em> (он сам читает), <em>расцветший сад</em> (сад сам расцвёл).</li>
+            <li><strong>Страдательные причастия</strong> обозначают признак предмета, который <strong>испытывает</strong> действие со стороны другого предмета: <em>читаемая книга</em> (книгу кто-то читает), <em>построенный дом</em> (дом кто-то построил).</li>
+          </ul>
+          <div class="rule-box">
+            <strong>Краткая форма</strong> образуется <strong>только от страдательных причастий</strong>: <em>построенный → построен, построена, построено, построены</em>. В предложении краткие причастия всегда являются <strong>сказуемыми</strong>.
+          </div>
+        `
+      },
+      {
+        num: "03",
+        cat: "ortho",
+        catLabel: "Орфография",
+        symbol: "УЩ/АЩ",
+        thumbSub: "наст. вр.",
+        title: "Суффиксы причастий настоящего времени",
+        html: `
+          <p>Гласная в суффиксе зависит от <strong>спряжения глагола</strong>, от которого образовано причастие:</p>
+          <table class="rule-table">
+            <thead>
+              <tr>
+                <th>Спряжение</th>
+                <th>Действительные</th>
+                <th>Страдательные</th>
+                <th>Примеры</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>I спряжение</strong><br>(не на -ить + <em>брить, стелить, зиждиться</em>)</td>
+                <td><strong>-ущ- / -ющ-</strong></td>
+                <td><strong>-ем- / -ом-</strong></td>
+                <td><em>пишущий, стелющий, читаемый, ведомый</em></td>
+              </tr>
+              <tr>
+                <td><strong>II спряжение</strong><br>(на -ить + 11 глаголов-исключений)</td>
+                <td><strong>-ащ- / -ящ-</strong></td>
+                <td><strong>-им-</strong></td>
+                <td><em>дышащий, строящий, клеящий, видимый, слышимый</em></td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>11 глаголов-исключений II спряжения:</strong> <em>гнать, держать, дышать, видеть, слышать, зависеть, обидеть, терпеть, вертеть, ненавидеть, смотреть</em>.</p>
+          <div class="rule-box">
+            <strong>Исключение:</strong> <em>движ<strong>и</strong>мый</em> (пишется <strong>И</strong>, от устаревшего глагола <em>движити</em>).
+          </div>
+        `
+      },
+      {
+        num: "04",
+        cat: "ortho",
+        catLabel: "Орфография",
+        symbol: "ВШ/НН",
+        thumbSub: "прош. вр.",
+        title: "Суффиксы прошедшего времени и гласная перед Н / НН",
+        html: `
+          <ul>
+            <li><strong>Действительные:</strong> суффиксы <strong>-вш- / -ш-</strong>. Перед <strong>-вш-</strong> сохраняется та же гласная, что стоит перед <em>-ть</em> в инфинитиве: <em>увид<strong>е</strong>ть → увид<strong>е</strong>вший, посе<strong>я</strong>ть → посе<strong>я</strong>вший, принести → принёсший</em>.</li>
+            <li><strong>Страдательные:</strong> суффиксы <strong>-нн-</strong>, <strong>-енн- (-ённ-)</strong>, <strong>-т-</strong> (<em>сделанный, решённый, сжатый</em>).</li>
+          </ul>
+          <p><strong>Гласная перед Н / НН зависит от инфинитива:</strong></p>
+          <ul>
+            <li>Глагол на <strong>-ать / -ять</strong> → пишем <strong>А / Я + -нн-</strong>: <em>засе<strong>я</strong>ть → засе<strong>я</strong>нный, прочит<strong>а</strong>ть → прочит<strong>а</strong>нный</em>.</li>
+            <li>Глагол на <strong>-ить / -еть</strong> (или на согласный) → пишем <strong>Е / Ё + -нн-</strong>: <em>постро<strong>и</strong>ть → постро<strong>е</strong>нный, увид<strong>е</strong>ть → увид<strong>е</strong>нный, принести → принес<strong>ё</strong>нный</em>.</li>
+          </ul>
+          <div class="rule-box">
+            <strong>Запомни:</strong> буква <strong>И</strong> перед <em>-нн-</em> в причастиях <strong>никогда не пишется</strong> (правильно <em>построенный</em>, а не <em>построиный</em>).
+          </div>
+        `
+      },
+      {
+        num: "05",
+        cat: "ortho",
+        catLabel: "Орфография",
+        symbol: "Е / Ё",
+        thumbSub: "шипящие",
+        title: "Гласные Е и Ё после шипящих в суффиксах",
+        html: `
+          <p>В суффиксах страдательных причастий прошедшего времени <strong>-енн- / -ённ-</strong> после шипящих <em>ж, ч, ш, щ</em> выбор буквы зависит от ударения:</p>
+          <ul>
+            <li><strong>Под ударением</strong> пишется <strong>Ё</strong>: <em>реш<strong>ё</strong>нный, испеч<strong>ё</strong>нный, освещ<strong>ё</strong>нный, увлеч<strong>ё</strong>нный</em>.</li>
+            <li><strong>Без ударения</strong> пишется <strong>Е</strong>: <em>взвеш<strong>е</strong>нный, нагруж<strong>е</strong>нный, скош<strong>е</strong>нный</em>.</li>
+          </ul>
+          <div class="rule-box">
+            <strong>Важно:</strong> буква <strong>О</strong> в суффиксах причастий после шипящих <strong>никогда не пишется</strong>.
+          </div>
+        `
+      },
+      {
+        num: "06",
+        cat: "ortho",
+        catLabel: "Орфография",
+        symbol: "Н / НН",
+        thumbSub: "главное",
+        title: "Н и НН в полных и кратких причастиях",
+        html: `
+          <p>В <strong>полных</strong> формах пишется <strong>НН</strong>, если выполняется <strong>хотя бы 1 из 4 условий</strong>:</p>
+          <ol>
+            <li>Есть <strong>приставка</strong> (кроме <em>не-</em>): <em><strong>с</strong>варенный, <strong>вы</strong>сушенный</em> (но <em>неварёный</em> — <em>не-</em> не считается).</li>
+            <li>Есть <strong>зависимое слово</strong>: <em>жаренная (на чём?) на масле картошка</em>.</li>
+            <li>Образовано от глагола <strong>совершенного вида</strong> (<em>что сделать?</em>): <em>решённая задача, брошенный мяч</em>.</li>
+            <li>Оканчивается на <strong>-ованный / -ёванный</strong>: <em>маринованный, асфальтированный</em>.</li>
+          </ol>
+          <p><strong>Одна Н</strong> пишется в <strong>отглагольных прилагательных</strong>, когда нет ни одного из 4 условий: <em>жареная картошка, вязаный шарф, кипячёное молоко</em>.</p>
+          <p><strong>Исключения:</strong> <em>раненый</em> (одна Н без приставки и зависимых слов, но <em>раненный в плечо</em>); <em>кованый, жёваный, клёваный</em> (одна Н без приставок и зависимых слов).</p>
+          <div class="rule-box">
+            В <strong>кратких причастиях</strong> <strong>ВСЕГДА пишется одна Н</strong>: <em>задача решена, книга прочитана, письмо отправлено</em>.
+          </div>
+        `
+      },
+      {
+        num: "07",
+        cat: "ortho",
+        catLabel: "Орфография",
+        symbol: "НЕ",
+        thumbSub: "слитно/разд.",
+        title: "Правописание НЕ с причастиями",
+        html: `
+          <p><strong>НЕ пишется РАЗДЕЛЬНО, если:</strong></p>
+          <ol>
+            <li>Причастие <strong>краткое</strong>: <em>работа не выполнена, дверь не закрыта</em>.</li>
+            <li>У полного причастия есть <strong>зависимые слова</strong> (причастный оборот): <em>не прочитанная мной книга, ещё не высохший пол</em>.</li>
+            <li>Есть <strong>противопоставление с союзом А</strong>: <em>не написанное, а напечатанное письмо</em>.</li>
+            <li>Есть усилители отрицания (<em>вовсе не, далеко не, ничуть не</em>): <em>вовсе не решённая задача</em>.</li>
+          </ol>
+          <p><strong>НЕ пишется СЛИТНО, если:</strong></p>
+          <ol>
+            <li>Слово <strong>не употребляется без НЕ</strong>: <em>ненавидящий, негодующий</em>.</li>
+            <li>Полное <strong>одиночное</strong> причастие без зависимых слов и противопоставления: <em>непрочитанная книга, невыполненное задание</em>.</li>
+          </ol>
+        `
+      },
+      {
+        num: "08",
+        cat: "punct",
+        catLabel: "Пунктуация",
+        symbol: "| , |",
+        thumbSub: "запятые",
+        title: "Причастный оборот и знаки препинания",
+        html: `
+          <p><strong>Причастный оборот</strong> — это причастие вместе со всеми зависимыми от него словами.</p>
+          <p><strong>Запятые СТАВЯТСЯ, если:</strong></p>
+          <ol>
+            <li>Оборот стоит <strong>после определяемого слова</strong>: <em>Листья, |кружащиеся в воздухе|, падали на землю.</em></li>
+            <li>Определяемое слово — <strong>личное местоимение</strong> (в любой позиции): <em>|Уставший после дороги|, он сразу уснул.</em></li>
+            <li>Оборот стоит перед существительным, но имеет <strong>добавочное значение причины или уступки</strong> («потому что» / «хотя»): <em>|Оглушённый ударом|, боец не сразу поднялся.</em></li>
+          </ol>
+          <div class="rule-box">
+            <strong>Запятые НЕ ставятся</strong>, если оборот стоит <strong>перед определяемым существительным</strong> и не имеет добавочного значения: <em>|Кружащиеся в воздухе| листья падали на землю.</em>
+          </div>
+        `
+      },
+      {
+        num: "09",
+        cat: "morph",
+        catLabel: "Основы и морфология",
+        symbol: "I–III",
+        thumbSub: "разбор",
+        title: "Морфологический разбор причастия",
+        html: `
+          <p><strong>План разбора:</strong></p>
+          <ol>
+            <li><strong>Часть речи</strong> (особая форма глагола), вопрос, начальная форма (И. п., ед. ч., м. р.).</li>
+            <li><strong>Постоянные признаки:</strong> действительное / страдательное, время (наст. / прош.), вид (сов. / несов.), возвратность.</li>
+            <li><strong>Непостоянные признаки:</strong> полная / краткая форма (для страд.), падеж (для полных), число, род (в ед. ч.).</li>
+            <li><strong>Синтаксическая роль</strong> в предложении.</li>
+          </ol>
+          <div class="rule-box">
+            <strong>Образец разбора:</strong> На столе лежала <em>прочитанная</em> книга.<br><br>
+            <strong>I.</strong> Прочитанная — причастие (книга какая?), н. ф. — <em>прочитанный</em>.<br>
+            <strong>II.</strong> Пост. признаки: страд., прош. вр., сов. в., невозвр.; непост.: полн. ф., И. п., ед. ч., ж. р.<br>
+            <strong>III.</strong> Книга (какая?) <u>прочитанная</u> (определение).
+          </div>
+        `
+      }
+    ];
+
+    /* ==================== 2. RENDER MENU ==================== */
+    const rulesGrid = document.getElementById("rulesGrid");
+
+    function renderRules() {
+      rulesGrid.innerHTML = RULES.map((r, idx) => `
+        <button class="rule-item" data-cat="${r.cat}" onclick="openRule(${idx})">
+          <div class="rule-thumb">
+            <div class="rule-symbol">${r.symbol}</div>
+            <div class="rule-thumb-sub">${r.thumbSub}</div>
+          </div>
+          <div class="rule-info">
+            <div>
+              <div class="rule-title">${r.title}</div>
+              <div class="rule-cat">${r.catLabel}</div>
+            </div>
+            <div class="rule-bottom">
+              <span class="rule-badge">Раздел ${r.num}</span>
+            </div>
+          </div>
+        </button>
+      `).join("");
+    }
+    renderRules();
+
+    // Filter pills
+    document.querySelectorAll("#filterRow .outline-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterRow .outline-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".rule-item").forEach(item => {
+          item.classList.toggle("hidden", filter !== "all" && item.dataset.cat !== filter);
+        });
+      });
+    });
+
+    /* ==================== 3. MODAL LOGIC ==================== */
+    let currentIdx = 0;
+    const backdrop = document.getElementById("modalBackdrop");
+
+    function openRule(idx) {
+      currentIdx = idx;
+      const r = RULES[idx];
+      document.getElementById("modalKicker").textContent = `Раздел ${r.num} · ${r.catLabel}`;
+      document.getElementById("modalTitle").textContent = r.title;
+      document.getElementById("modalBody").innerHTML = r.html;
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    document.getElementById("prevRuleBtn").addEventListener("click", () => {
+      openRule((currentIdx - 1 + RULES.length) % RULES.length);
+    });
+    document.getElementById("nextRuleBtn").addEventListener("click", () => {
+      openRule((currentIdx + 1) % RULES.length);
+    });
+
+    /* ==================== 4. MINI QUIZ ==================== */
+    const QUIZ = [
+      {
+        q: "1. Выбери слово, в котором пишется ОДНА буква Н:",
+        opts: ["жаренная на масле картошка", "задача решена", "решённая задача", "маринованные огурцы"],
+        ans: 1,
+        exp: "«Решена» — краткое страдательное причастие, в кратких причастиях всегда пишется одна Н."
+      },
+      {
+        q: "2. В каком варианте НЕ с причастием пишется СЛИТНО?",
+        opts: ["(не)прочитанная мной книга", "работа (не)выполнена", "(не)выполненное задание", "вовсе (не)решённая задача"],
+        ans: 2,
+        exp: "«Невыполненное задание» — полное одиночное причастие без зависимых слов и противопоставления."
+      },
+      {
+        q: "3. Какая буква пишется в суффиксе причастия «постро..нный дом»?",
+        opts: ["И (построиный)", "Е (построенный)", "Я (построянный)", "А (построанный)"],
+        ans: 1,
+        exp: "От глагола на -ить (построить) перед -нн- пишется Е. Буква И перед -нн- никогда не пишется."
+      },
+      {
+        q: "4. В каком слове после шипящей в суффиксе пишется буква Ё?",
+        opts: ["взвеш..нный", "скош..нный", "реш..нный", "нагруж..нный"],
+        ans: 2,
+        exp: "«Решённый» — суффикс -ённ- находится под ударением, поэтому пишется Ё."
+      },
+      {
+        q: "5. В каком предложении нужна запятая при причастном обороте?",
+        opts: [
+          "Опавшие с деревьев листья шуршали под ногами.",
+          "Листья опавшие с деревьев шуршали под ногами.",
+          "Написанное аккуратно письмо лежало на столе.",
+          "Построенный летом дом уже готов."
+        ],
+        ans: 1,
+        exp: "Оборот «опавшие с деревьев» стоит ПОСЛЕ определяемого слова «листья», поэтому выделяется запятыми."
+      },
+      {
+        q: "6. Какой суффикс в действительном причастии от глагола «дышать» (II спр., искл.)?",
+        opts: ["дышущий", "дышащий", "дышещий", "дышимый"],
+        ans: 1,
+        exp: "«Дышать» — глагол-исключение II спряжения, поэтому в действительном причастии пишется -ащ- (дышащий)."
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+
+    function renderQuiz() {
+      const item = QUIZ[qIndex];
+      document.getElementById("quizProgress").textContent = `Вопрос ${qIndex + 1} из ${QUIZ.length}`;
+      document.getElementById("quizQuestion").textContent = item.q;
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("quizNextBtn").style.display = "none";
+      document.getElementById("quizRestartBtn").style.display = "none";
+
+      const wrap = document.getElementById("quizOptions");
+      wrap.innerHTML = item.opts.map((opt, i) => `
+        <button class="q-btn" onclick="answerQuiz(${i}, this)">${opt}</button>
+      `).join("");
+    }
+
+    function answerQuiz(choice, btn) {
+      const item = QUIZ[qIndex];
+      const allBtns = document.querySelectorAll(".q-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      if (choice === item.ans) {
+        btn.classList.add("correct");
+        score++;
+        document.getElementById("quizFeedback").innerHTML = `<strong>Верно!</strong> ${item.exp}`;
+      } else {
+        btn.classList.add("wrong");
+        allBtns[item.ans].classList.add("correct");
+        document.getElementById("quizFeedback").innerHTML = `<strong>Почти!</strong> ${item.exp}`;
+      }
+
+      if (qIndex < QUIZ.length - 1) {
+        document.getElementById("quizNextBtn").style.display = "inline-flex";
+      } else {
+        document.getElementById("quizProgress").textContent = `Итог: ${score} из ${QUIZ.length}`;
+        document.getElementById("quizRestartBtn").style.display = "inline-flex";
+      }
+    }
+
+    document.getElementById("quizNextBtn").addEventListener("click", () => {
+      qIndex++;
+      renderQuiz();
+    });
+    document.getElementById("quizRestartBtn").addEventListener("click", () => {
+      qIndex = 0;
+      score = 0;
+      renderQuiz();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
